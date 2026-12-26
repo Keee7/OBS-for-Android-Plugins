@@ -11,10 +11,10 @@ const { registry } = useStore()
     <div class="flex-1">
       <RouterView />
     </div>
-    <footer class="mt-10 border-t border-neutral-200 py-4 font-mono text-xs text-neutral-500 dark:border-neutral-800">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4">
+    <footer class="mt-12 border-t border-neutral-200 py-5 font-mono text-sm text-neutral-500 dark:border-neutral-800">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 sm:px-6">
         <span>OBS for Android / Plugins</span>
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-5">
           <a
             :href="resolveAssetUrl('registry.json')"
             target="_blank"

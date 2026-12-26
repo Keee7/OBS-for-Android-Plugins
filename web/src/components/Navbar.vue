@@ -11,16 +11,16 @@ const isPorting = () => route.path.startsWith('/porting')
 
 <template>
   <header class="border-b border-neutral-200 dark:border-neutral-800">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-      <div class="flex items-center gap-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+      <div class="flex items-center gap-6">
         <RouterLink
           to="/"
-          class="font-mono text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          class="font-mono text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
         >
           OBS for Android / Plugins
         </RouterLink>
 
-        <nav class="flex items-center gap-4 text-xs">
+        <nav class="flex items-center gap-5 text-sm">
           <RouterLink
             to="/"
             class="transition-colors"
@@ -54,13 +54,13 @@ const isPorting = () => route.path.startsWith('/porting')
         </nav>
       </div>
 
-      <div class="flex items-center gap-3 font-mono text-xs">
-        <label class="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400">
+      <div class="flex items-center gap-3.5 font-mono text-sm">
+        <label class="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
           <span>OBS for Android:</span>
           <select
             :value="selectedHost"
             @change="setHost(($event.target as HTMLSelectElement).value)"
-            class="border border-neutral-300 bg-transparent px-1.5 py-0.5 text-neutral-900 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400"
+            class="border border-neutral-300 bg-transparent px-2.5 py-1 text-neutral-900 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400"
           >
             <option v-for="host in registry.hosts" :key="host.version" :value="host.version">
               {{ host.version }}

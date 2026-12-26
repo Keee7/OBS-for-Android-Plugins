@@ -64,9 +64,7 @@ const filteredPlugins = computed(() => {
 })
 
 useHead({
-  title: computed(() =>
-    tr('OBS for Android 插件目录', 'OBS for Android Plugins'),
-  ),
+  title: computed(() => tr('OBS for Android 插件目录', 'OBS for Android Plugins')),
   meta: [
     {
       name: 'description',
@@ -82,10 +80,10 @@ useHead({
 </script>
 
 <template>
-  <main class="mx-auto max-w-5xl px-4 py-6">
+  <main class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
     <!-- Filter & Search Bar -->
-    <section class="space-y-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
-      <div class="flex flex-col gap-2 sm:flex-row">
+    <section class="space-y-4 border-b border-neutral-200 pb-5 dark:border-neutral-800">
+      <div class="flex flex-col gap-2.5 sm:flex-row">
         <input
           v-model="query"
           type="search"
@@ -95,13 +93,13 @@ useHead({
               'search module, name, upstream alias, tag...',
             )
           "
-          class="flex-1 border border-neutral-300 bg-white px-3 py-1.5 font-mono text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400"
+          class="flex-1 border border-neutral-300 bg-white px-3.5 py-2.5 font-mono text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400"
         />
 
-        <div class="flex gap-2 font-mono text-xs">
+        <div class="flex gap-2.5 font-mono text-sm">
           <select
             v-model="selectedVerification"
-            class="border border-neutral-300 bg-white px-2 py-1.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
+            class="border border-neutral-300 bg-white px-3 py-2.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
           >
             <option value="all">{{ tr('验证: 全部', 'status: all') }}</option>
             <option v-for="(meta, key) in VERIFICATION_META" :key="key" :value="key">
@@ -111,7 +109,7 @@ useHead({
 
           <select
             v-model="sortBy"
-            class="border border-neutral-300 bg-white px-2 py-1.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
+            class="border border-neutral-300 bg-white px-3 py-2.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
           >
             <option value="updated">{{ tr('排序: 更新时间', 'sort: updated') }}</option>
             <option value="name">{{ tr('排序: 模块名', 'sort: module') }}</option>
@@ -119,8 +117,8 @@ useHead({
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono">
           <button
             v-for="cat in categories"
             :key="cat"
@@ -137,11 +135,11 @@ useHead({
           </button>
         </div>
 
-        <label class="inline-flex cursor-pointer items-center gap-1.5 font-mono text-neutral-600 dark:text-neutral-400">
+        <label class="inline-flex cursor-pointer items-center gap-2 font-mono text-neutral-600 dark:text-neutral-400">
           <input
             v-model="onlyCompatible"
             type="checkbox"
-            class="accent-neutral-900 dark:accent-neutral-200"
+            class="h-4 w-4 accent-neutral-900 dark:accent-neutral-200"
           />
           <span>{{ tr(`仅兼容 ${selectedHost}`, `compat:${selectedHost} only`) }}</span>
         </label>
@@ -150,7 +148,7 @@ useHead({
 
     <!-- Status Line -->
     <div
-      class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 py-2 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 py-2.5 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400 sm:text-sm"
     >
       <span>
         {{ filteredPlugins.length }} {{ tr('个结果', 'results') }} · host={{ currentHostInfo.version }}
@@ -160,7 +158,7 @@ useHead({
         <summary class="cursor-pointer hover:text-neutral-900 dark:hover:text-neutral-200">
           {{ tr('查看已内置模块 (22)', 'builtin modules (22)') }}
         </summary>
-        <p class="mt-1 max-w-2xl text-[11px] text-neutral-500 dark:text-neutral-400">
+        <p class="mt-1.5 max-w-2xl text-xs text-neutral-500 dark:text-neutral-400">
           {{ registry.builtin_modules.join(', ') }}
         </p>
       </details>
@@ -171,9 +169,9 @@ useHead({
       <PluginCard v-for="plugin in filteredPlugins" :key="plugin.module" :plugin="plugin" />
     </section>
 
-    <section v-else class="py-12 text-center font-mono text-xs text-neutral-500 dark:text-neutral-400">
+    <section v-else class="py-14 text-center font-mono text-sm text-neutral-500 dark:text-neutral-400">
       <p>{{ tr('未找到匹配插件。', 'no matching plugins.') }}</p>
-      <div class="mt-3 flex justify-center gap-4">
+      <div class="mt-4 flex justify-center gap-5">
         <button
           type="button"
           @click="
