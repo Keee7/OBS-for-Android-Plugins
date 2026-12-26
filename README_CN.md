@@ -1,6 +1,6 @@
 # OBS for Android Plugins
 
-[English](README.md) · **简体中文** · [在线目录](https://keee7.github.io/OBS-for-Android-Plugins/)
+[English](README.md) · **简体中文** · [在线目录](https://keee7.github.io/OBS-for-Android-Plugins/?lang=zh)
 
 [OBS for Android](https://github.com/Keee7/OBS-for-Android) 第三方插件目录站与自动验包索引仓库。
 

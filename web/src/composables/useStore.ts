@@ -23,8 +23,12 @@ export function initClientPreferences(): void {
   if (initialized || typeof window === 'undefined') return
   initialized = true
 
+  const urlLang = new URLSearchParams(window.location.search).get('lang')
   const savedLang = window.localStorage.getItem('obs_plugins_lang')
-  if (savedLang === 'zh' || savedLang === 'en') {
+  if (urlLang === 'zh' || urlLang === 'en') {
+    lang.value = urlLang
+    window.localStorage.setItem('obs_plugins_lang', urlLang)
+  } else if (savedLang === 'zh' || savedLang === 'en') {
     lang.value = savedLang
   } else if (window.navigator.language && !window.navigator.language.toLowerCase().startsWith('zh')) {
     lang.value = 'en'
@@ -55,6 +59,11 @@ export function useStore() {
     lang.value = next
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('obs_plugins_lang', next)
+      const url = new URL(window.location.href)
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', next)
+        window.history.replaceState(null, '', url.toString())
+      }
     }
     applyThemeClass()
   }

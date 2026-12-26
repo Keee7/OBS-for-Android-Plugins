@@ -1,6 +1,6 @@
 # OBS for Android Plugins
 
-**English** · [简体中文](README_CN.md) · [Plugin Directory](https://keee7.github.io/OBS-for-Android-Plugins/)
+**English** · [简体中文](README_CN.md) · [Plugin Directory](https://keee7.github.io/OBS-for-Android-Plugins/?lang=en)
 
 Third-party plugin directory and ABI verification registry for [OBS for Android](https://github.com/Keee7/OBS-for-Android).
 
