@@ -1,0 +1,46 @@
+name: 请求移植 OBS 插件 / Request Plugin Port
+description: 提议把某个桌面 OBS 插件移植到 OBS for Android，或认领移植任务
+title: "[Port Request] "
+labels: ["port-request"]
+body:
+  - type: input
+    id: plugin_name
+    attributes:
+      label: 插件名称 / Plugin Name
+      placeholder: 例如：Move Transition / Composite Blur
+    validations:
+      required: true
+  - type: input
+    id: upstream_url
+    attributes:
+      label: 原版桌面插件仓库链接 / Upstream Repository URL
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 插件分类 / Category
+      options:
+        - source (视频源)
+        - filter (滤镜)
+        - transition (转场)
+        - audio (音频)
+        - output (推流与输出)
+        - tool (工具)
+        - dock (停靠面板)
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: 使用场景 / Why do you need this on Android?
+      placeholder: 简述你在手机直播/录制中如何使用它
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: 认领意愿 / Maintainer Interest
+      options:
+        - label: 我愿意尝试自己移植这个插件 / I can help port or maintain this plugin

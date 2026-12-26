@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26",
+  "items": [
+    {
+      "slug": "obs-multi-rtmp",
+      "name": {
+        "zh": "多路推流（Multi-RTMP）",
+        "en": "Multiple RTMP Outputs"
+      },
+      "summary": {
+        "zh": "同时向多个 RTMP 目标并发推流，支持复用主编码器。",
+        "en": "Push simultaneously to multiple RTMP targets with shared or custom encoders."
+      },
+      "category": "output",
+      "status": "ported",
+      "expected_tier": "qt-ui",
+      "upstream_url": "https://github.com/sorayuki/obs-multi-rtmp",
+      "ported_module": "obs-multi-rtmp",
+      "maintainer": "Keee7",
+      "votes": 64,
+      "reason": {
+        "zh": "v0.8.0.1 已移植（Qt 6.12.x / ABI v1），静态校验与真机加载通过。",
+        "en": "Ported v0.8.0.1 (Qt 6.12.x / ABI v1); ABI check and device load passed."
+      }
+    },
+    {
+      "slug": "move-transition",
+      "name": {
+        "zh": "Move 转场与动画滤镜",
+        "en": "Move Transition"
+      },
+      "summary": {
+        "zh": "场景切换与源变换/滤镜参数的平滑缓动动画。",
+        "en": "Smooth easing animations for scene transitions, transforms, and filters."
+      },
+      "category": "transition",
+      "status": "ported",
+      "expected_tier": "pure-c",
+      "upstream_url": "https://github.com/exeldro/obs-move-transition",
+      "ported_module": "move-transition",
+      "maintainer": "Keee7",
+      "votes": 42,
+      "reason": {
+        "zh": "v3.2.2 Pure-C 已移植，OBS for Android 0.4.1 真机转场动画验证通过。",
+        "en": "Ported v3.2.2 (Pure-C); transitions verified on OBS for Android 0.4.1."
+      }
+    },
+    {
+      "slug": "source-record",
+      "name": {
+        "zh": "单源独立录制（Source Record）",
+        "en": "Source Record"
+      },
+      "summary": {
+        "zh": "以滤镜方式独立录制指定场景或视频源。",
+        "en": "Record an individual source or scene independently via a filter."
+      },
+      "category": "filter",
+      "status": "ported",
+      "expected_tier": "pure-c",
+      "upstream_url": "https://github.com/exeldro/obs-source-record",
+      "ported_module": "source-record",
+      "maintainer": "Keee7",
+      "votes": 38,
+      "reason": {
+        "zh": "v0.5.0 Pure-C 已移植，OBS for Android 0.4.1 真机 1080p60 HEVC 独立录制验证通过。",
+        "en": "Ported v0.5.0 (Pure-C); 1080p60 HEVC standalone recording verified on OBS for Android 0.4.1."
+      }
+    },
+    {
+      "slug": "obs-shaderfilter",
+      "name": {
+        "zh": "自定义着色器滤镜（Shaderfilter）",
+        "en": "obs-shaderfilter"
+      },
+      "summary": {
+        "zh": "为源与转场加载自定义 GPU Shader 特效。",
+        "en": "Apply custom GPU shader effects to sources and transitions."
+      },
+      "category": "filter",
+      "status": "ported",
+      "expected_tier": "pure-c",
+      "upstream_url": "https://github.com/exeldro/obs-shaderfilter",
+      "ported_module": "obs-shaderfilter",
+      "maintainer": "Keee7",
+      "votes": 31,
+      "reason": {
+        "zh": "v2.6.1 Pure-C 已移植，164/164 内置着色器通过 Adreno OpenGL ES 3.2 编译验证。",
+        "en": "Ported v2.6.1 (Pure-C); 164/164 bundled shaders verified on Adreno OpenGL ES 3.2."
+      }
+    },
+    {
+      "slug": "obs-stroke-glow-shadow",
+      "name": {
+        "zh": "描边 / 发光 / 阴影滤镜",
+        "en": "Stroke Glow Shadow"
+      },
+      "summary": {
+        "zh": "GPU 加速的描边、外发光与投影滤镜。",
+        "en": "GPU-accelerated stroke, glow, and drop shadow filters."
+      },
+      "category": "filter",
+      "status": "planned",
+      "expected_tier": "pure-c",
+      "upstream_url": "https://github.com/FiniteSingularity/obs-stroke-glow-shadow",
+      "votes": 35,
+      "reason": {
+        "zh": "Pure-C + Shader，需验证 OpenGL ES 3.2 着色器兼容性。",
+        "en": "Pure-C + shaders; requires OpenGL ES 3.2 shader verification."
+      }
+    },
+    {
+      "slug": "obs-composite-blur",
+      "name": {
+        "zh": "背景模糊滤镜（Composite Blur）",
+        "en": "Composite Blur"
+      },
+      "summary": {
+        "zh": "高斯、Dual Kawase、箱式与像素化模糊滤镜。",
+        "en": "Gaussian, Dual Kawase, Box, and Pixelate blur filters."
+      },
+      "category": "filter",
+      "status": "seeking_maintainer",
+      "expected_tier": "pure-c",
+      "upstream_url": "https://github.com/FiniteSingularity/obs-composite-blur",
+      "votes": 28,
+      "reason": {
+        "zh": "欢迎认领移植并验证移动端 GPU 帧率开销。",
+        "en": "Open for porting and mobile GPU benchmarking."
+      }
+    },
+    {
+      "slug": "obs-downstream-keyer",
+      "name": {
+        "zh": "下游键（Downstream Keyer）",
+        "en": "Downstream Keyer"
+      },
+      "summary": {
+        "zh": "独立于场景切换的全局常驻叠加层。",
+        "en": "Global overlay layers independent of scene transitions."
+      },
+      "category": "dock",
+      "status": "seeking_maintainer",
+      "expected_tier": "qt-ui",
+      "upstream_url": "https://github.com/exeldro/obs-downstream-keyer",
+      "votes": 19,
+      "reason": {
+        "zh": "依赖 Qt Dock API（已在 SDK v2.0.0 白名单范围内）。",
+        "en": "Uses Qt Dock APIs covered by SDK v2.0.0 allowlist."
+      }
+    },
+    {
+      "slug": "win-capture-audio",
+      "name": {
+        "zh": "应用音频捕获（Windows 专属）",
+        "en": "Application Audio Capture (Windows)"
+      },
+      "summary": {
+        "zh": "基于 Windows WASAPI 的分应用音频采集。",
+        "en": "Per-application audio capture using Windows WASAPI."
+      },
+      "category": "audio",
+      "status": "unsupported",
+      "expected_tier": "unknown",
+      "upstream_url": "https://github.com/bozbez/win-capture-audio",
+      "votes": 8,
+      "reason": {
+        "zh": "仅支持 Windows WASAPI；请使用 OBS for Android 内置录屏/系统音频采集。",
+        "en": "Windows WASAPI-only; use OBS for Android built-in screen/audio capture."
+      }
+    }
+  ]
+}

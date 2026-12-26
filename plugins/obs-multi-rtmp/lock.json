@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "module": "obs-multi-rtmp",
+  "releases": {
+    "0.8.0.1": {
+      "example": false,
+      "suspended": false,
+      "tier": "qt-ui",
+      "abi_version": 1,
+      "ndk_major": 30,
+      "min_sdk": 29,
+      "qt_version": "6.12.0",
+      "arch": "arm64-v8a",
+      "min_align": 16384,
+      "file_size": 2694941,
+      "package_sha256": "f5c5e1e4be345372445e70882e6926b0896b793c067134de81c49af1c5779439",
+      "binary_sha256": "c8cc0e6317782175334163f435c3644456c69b388f798335b8e799b99e1b5314",
+      "compatible_hosts": [
+        "0.4.1"
+      ],
+      "incompatibilities": {},
+      "verified_at": "2026-12-26T12:20:17Z",
+      "last_integrity_check_at": "2026-12-26T12:20:17Z"
+    }
+  }
+}

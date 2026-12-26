@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obs-android-plugins.example/schemas/wishlist.schema.json",
+  "title": "OBS for Android Plugin Porting Tracker",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "summary", "category", "status", "upstream_url"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+          "name": {
+            "type": "object",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "zh": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          },
+          "summary": {
+            "type": "object",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "zh": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": ["source", "audio", "filter", "transition", "output", "tool", "dock"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ported", "in_progress", "planned", "seeking_maintainer", "unsupported"]
+          },
+          "expected_tier": {
+            "type": "string",
+            "enum": ["pure-c", "qt-ui", "unknown"]
+          },
+          "upstream_url": { "type": "string", "format": "uri" },
+          "issue_url": { "type": "string", "format": "uri" },
+          "ported_module": { "type": "string" },
+          "maintainer": { "type": "string" },
+          "votes": { "type": "integer", "minimum": 0 },
+          "reason": {
+            "type": "object",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "zh": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

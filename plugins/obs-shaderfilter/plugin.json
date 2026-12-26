@@ -1,0 +1,79 @@
+{
+  "module": "obs-shaderfilter",
+  "id": "7b65690a-1c83-47e8-a0d8-4da89c6cd5e3",
+  "featured": true,
+  "name": {
+    "zh": "自定义着色器滤镜（Shaderfilter）",
+    "en": "obs-shaderfilter"
+  },
+  "aliases": [
+    "obs-shaderfilter",
+    "User-defined shader",
+    "Shader Filter"
+  ],
+  "summary": {
+    "zh": "为源与转场加载自定义 GPU Shader 特效，164 个内置示例均已适配 OpenGL ES 3.2。",
+    "en": "Load custom GPU shader effects on sources and transitions; all 164 bundled examples adapted for OpenGL ES 3.2."
+  },
+  "description": {
+    "zh": "移植自 exeldro/obs-shaderfilter (v2.6.1)。提供 User-defined shader 滤镜与转场，内置 164 个示例着色器（圆角、描边、模糊、CRT、像素化等）及纹理素材，已修复桌面端 GLES 严格类型与内置函数冲突问题。",
+    "en": "Android port of exeldro/obs-shaderfilter (v2.6.1). Provides User-defined shader filters and transitions with 164 bundled example shaders patched for OpenGL ES 3.2."
+  },
+  "category": "filter",
+  "tags": [
+    "shader",
+    "filter",
+    "transition",
+    "gles",
+    "pure-c"
+  ],
+  "provenance": "source_port",
+  "license": "GPL-2.0-or-later",
+  "author": {
+    "upstream": "Exeldro",
+    "porter": "Keee7",
+    "porter_url": "https://github.com/Keee7"
+  },
+  "urls": {
+    "upstream": "https://github.com/exeldro/obs-shaderfilter",
+    "port": "https://github.com/Keee7/obs-shaderfilter-android",
+    "issues": "https://github.com/Keee7/obs-shaderfilter-android/issues"
+  },
+  "media": [],
+  "desktop_differences": {
+    "zh": "- 内置 164 个示例着色器与 render_output.effect 均已适配 OpenGL ES 3.2；\n- 自定义粘贴桌面着色器时，int/float 混合运算需显式 float(...) 转换，且勿重定义 mod/fract/dot 等 GLSL ES 内置函数；\n- 图像纹理接口直接链接 libobs 导出符号。",
+    "en": "- All 164 bundled example shaders and render_output.effect are adapted for OpenGL ES 3.2;\n- Custom pasted desktop shaders must use explicit float(...) casts and avoid redefining GLSL ES built-ins (mod/fract/dot);\n- Image helper symbols link directly against libobs exports."
+  },
+  "usage_guide": {
+    "zh": "1. 导入并重启 OBS for Android；\n2. 在视频源「滤镜」添加 User-defined shader；\n3. 勾选「从文件加载着色器」选择内置示例或加载自定义 .shader。",
+    "en": "1. Import and restart OBS for Android;\n2. Add User-defined shader under video source Filters;\n3. Load a bundled example or custom .shader file."
+  },
+  "permissions_note": {
+    "zh": "纯本地 GPU 着色器编译与渲染，无网络权限需求。",
+    "en": "Local GPU shader compilation and rendering only; no network permissions."
+  },
+  "verification": {
+    "status": "verified_device",
+    "tested_obs_version": "0.4.1",
+    "tested_android": "Android (Adreno 725 / OpenGL ES 3.2)",
+    "tested_device": "arm64-v8a 真机",
+    "verified_at": "2026-12-26",
+    "notes": {
+      "zh": "OBS for Android 0.4.1 真机模块加载通过；全部 164/164 内置着色器及 render_output.effect 经 OBS for Android gl-shaderparser + Adreno 725 GLES 3.2 驱动零报错编译通过。",
+      "en": "Verified module load on OBS for Android 0.4.1; 164/164 bundled shaders and render_output.effect compiled with 0 errors on Adreno 725 OpenGL ES 3.2."
+    }
+  },
+  "releases": [
+    {
+      "version": "2.6.1",
+      "released_at": "2026-12-26",
+      "changelog": {
+        "zh": "初始 arm64-v8a 移植版（上游 a6c078c，Pure-C / ABI v1）；修复 95 个示例着色器的 GLES 3.2 兼容问题（164/164 全部通过编译）。",
+        "en": "Initial arm64-v8a port (upstream a6c078c, Pure-C / ABI v1); fixed GLES 3.2 compilation in 95 example shaders (164/164 passing)."
+      },
+      "download_urls": [
+        "https://github.com/Keee7/obs-shaderfilter-android/releases/download/v2.6.1/obs-shaderfilter-2.6.1-arm64.obsplugin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: 提交已移植插件 / Submit Ported Plugin
+description: 如果你不熟悉提 PR，可先通过此表单提交你的 .obsplugin 信息
+title: "[Plugin Submission] "
+labels: ["plugin-submission"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: 模块名 / Module Name (matches bin/arm64-v8a/<module>.so)
+      placeholder: obs-move-transition
+    validations:
+      required: true
+  - type: input
+    id: port_repo
+    attributes:
+      label: Android 移植源码仓库 / Android Port Repository URL
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: input
+    id: download_url
+    attributes:
+      label: .obsplugin 下载链接（GitHub Release）/ .obsplugin Release URL
+      placeholder: https://github.com/.../releases/download/.../plugin.obsplugin
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 功能简介、桌面差异与真机测试情况 / Summary, Desktop Differences & Device Testing
+      placeholder: 请说明在哪个 OBS for Android 版本和机型上实测过
+    validations:
+      required: true

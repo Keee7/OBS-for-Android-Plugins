@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "default_host": "0.4.1",
+  "builtin_modules": [
+    "android-audio",
+    "android-browser",
+    "android-camera",
+    "android-capture",
+    "android-mediacodec",
+    "android-ndi",
+    "android-screen",
+    "frontend-tools",
+    "image-source",
+    "libobslua",
+    "nikon-source",
+    "obs-encode-sink",
+    "obs-ffmpeg",
+    "obs-filters",
+    "obs-libfdk",
+    "obs-outputs",
+    "obs-transitions",
+    "obs-webrtc",
+    "obs-websocket",
+    "obs-x264",
+    "rtmp-services",
+    "text-freetype2"
+  ],
+  "hosts": [
+    {
+      "version": "0.4.1",
+      "label": {
+        "zh": "OBS for Android 0.4.1（当前最新）",
+        "en": "OBS for Android 0.4.1 (Latest)"
+      },
+      "obs_upstream": "33.0",
+      "release_date": "2026-12-26",
+      "release_url": "https://github.com/Keee7/OBS-for-Android/releases",
+      "arch": "arm64-v8a",
+      "abi_version": 1,
+      "ndk_major": 30,
+      "min_sdk": 29,
+      "qt_version": "6.12.0",
+      "qt_series": "6.12",
+      "abi_contract": "0.4.1/android-plugin-abi.json",
+      "host_symbols": "0.4.1/obs-plugin-host-symbols.txt",
+      "supported": true
+    }
+  ]
+}

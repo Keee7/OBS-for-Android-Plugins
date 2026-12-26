@@ -1,0 +1,76 @@
+{
+  "module": "obs-multi-rtmp",
+  "id": "net.sorayuki.obs-multi-rtmp",
+  "featured": true,
+  "name": {
+    "zh": "多路推流（Multi-RTMP）",
+    "en": "Multiple RTMP Outputs"
+  },
+  "aliases": [
+    "obs-multi-rtmp",
+    "Multi RTMP",
+    "多平台推流"
+  ],
+  "summary": {
+    "zh": "同时向多个 RTMP 目标并发推流，支持复用主编码器或独立配置。",
+    "en": "Push simultaneously to multiple RTMP targets using shared or independent encoders."
+  },
+  "description": {
+    "zh": "移植自 sorayuki/obs-multi-rtmp (v0.8.0.1)。新增「多路推流」停靠面板，可在主推流之外添加多个额外 RTMP 输出，支持直接复用主推流视频/音频编码器以降低功耗，也可按目标单独配置编码参数。",
+    "en": "Android port of sorayuki/obs-multi-rtmp (v0.8.0.1). Adds a dock panel for concurrent RTMP outputs, supporting primary encoder reuse or per-target encoder configuration."
+  },
+  "category": "output",
+  "tags": [
+    "rtmp",
+    "multistream",
+    "dock",
+    "qt-ui"
+  ],
+  "provenance": "source_port",
+  "license": "GPL-2.0-or-later",
+  "author": {
+    "upstream": "SoraYuki",
+    "porter": "Keee7",
+    "porter_url": "https://github.com/Keee7"
+  },
+  "urls": {
+    "upstream": "https://github.com/sorayuki/obs-multi-rtmp",
+    "port": "https://github.com/Keee7/obs-multi-rtmp-android",
+    "issues": "https://github.com/Keee7/obs-multi-rtmp-android/issues"
+  },
+  "media": [],
+  "desktop_differences": {
+    "zh": "- Qt UI (Tier 2) 插件，需匹配宿主 Qt 6.12.x；\n- 建议优先复用主推流编码器，避免超出设备硬件编码器并发上限。",
+    "en": "- Qt UI (Tier 2) plugin requiring host Qt 6.12.x;\n- Reusing the primary encoder is recommended to stay within SoC MediaCodec concurrency limits."
+  },
+  "usage_guide": {
+    "zh": "1. 导入并重启 OBS for Android；\n2. 在「停靠窗口」启用「多路推流」面板；\n3. 添加 RTMP 目标并启动推流。",
+    "en": "1. Import and restart OBS for Android;\n2. Enable the 'Multiple output' dock in Docks;\n3. Add RTMP targets and start streaming."
+  },
+  "permissions_note": {
+    "zh": "仅向用户配置的 RTMP 地址发起网络连接。",
+    "en": "Connects only to user-configured RTMP endpoints."
+  },
+  "verification": {
+    "status": "static_passed",
+    "tested_obs_version": "0.4.1",
+    "verified_at": "2026-12-26",
+    "notes": {
+      "zh": "已通过 OBS for Android 0.4.1 静态 ABI/符号校验及真机加载共存检查；多路并发推流稳定性待进一步实测。",
+      "en": "Passed ABI/symbol validation and device load check on OBS for Android 0.4.1; multi-target streaming stability test pending."
+    }
+  },
+  "releases": [
+    {
+      "version": "0.8.0.1",
+      "released_at": "2026-12-26",
+      "changelog": {
+        "zh": "初始 arm64-v8a 移植版（上游 cf733de，Qt 6.12.x / ABI v1）。",
+        "en": "Initial arm64-v8a port (upstream cf733de, Qt 6.12.x / ABI v1)."
+      },
+      "download_urls": [
+        "https://github.com/Keee7/obs-multi-rtmp-android/releases/download/v0.8.0.1/obs-multi-rtmp-0.8.0.1-arm64.obsplugin"
+      ]
+    }
+  ]
+}

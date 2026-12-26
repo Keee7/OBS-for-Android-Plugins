@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "module": "obs-shaderfilter",
+  "releases": {
+    "2.6.1": {
+      "example": false,
+      "suspended": false,
+      "tier": "pure-c",
+      "abi_version": 1,
+      "ndk_major": 30,
+      "min_sdk": 29,
+      "qt_version": "",
+      "arch": "arm64-v8a",
+      "min_align": 16384,
+      "file_size": 4428552,
+      "package_sha256": "44fcc1f722e50ccb00e27354329c4087c1a2c12b44091d2f7b384b5e570ce814",
+      "binary_sha256": "074b44cf7087983440977218d0da569697a75eb33e5e0ba0f9e0a622431f0c73",
+      "compatible_hosts": [
+        "0.4.1"
+      ],
+      "incompatibilities": {},
+      "verified_at": "2026-12-26T12:20:17Z",
+      "last_integrity_check_at": "2026-12-26T12:20:17Z"
+    }
+  }
+}

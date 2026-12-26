@@ -1,0 +1,79 @@
+{
+  "module": "move-transition",
+  "id": "5fd70497-4ad5-4445-958c-9b3f9f40cfab",
+  "featured": true,
+  "name": {
+    "zh": "Move 转场与动画滤镜",
+    "en": "Move"
+  },
+  "aliases": [
+    "obs-move-transition",
+    "Move Transition",
+    "Move Value",
+    "Move Source"
+  ],
+  "summary": {
+    "zh": "场景切换与源变换/滤镜参数的平滑缓动动画插件。",
+    "en": "Smooth easing animations for scene transitions, source transforms, and filter properties."
+  },
+  "description": {
+    "zh": "移植自 exeldro/obs-move-transition (v3.2.2)。提供 Move 场景转场及 Move Source、Move Value、Move Action、Audio Move 等动画滤镜，支持自定义缓动曲线与属性过渡。",
+    "en": "Android port of exeldro/obs-move-transition (v3.2.2). Provides the Move scene transition and Move Source, Move Value, Move Action, and Audio Move filters."
+  },
+  "category": "transition",
+  "tags": [
+    "transition",
+    "animation",
+    "filter",
+    "pure-c"
+  ],
+  "provenance": "source_port",
+  "license": "GPL-2.0-or-later",
+  "author": {
+    "upstream": "Exeldro",
+    "porter": "Keee7",
+    "porter_url": "https://github.com/Keee7"
+  },
+  "urls": {
+    "upstream": "https://github.com/exeldro/obs-move-transition",
+    "port": "https://github.com/Keee7/obs-move-transition-android",
+    "issues": "https://github.com/Keee7/obs-move-transition-android/issues"
+  },
+  "media": [],
+  "desktop_differences": {
+    "zh": "- 移除 Windows 专属 DirectShow 滤镜，其余转场与滤镜功能与桌面版一致；\n- Pure-C (Tier 1) 插件，跨 Qt 小版本通用。",
+    "en": "- Windows-only DirectShow filter excluded; all other transitions and filters match desktop;\n- Pure-C (Tier 1) plugin, compatible across host Qt upgrades."
+  },
+  "usage_guide": {
+    "zh": "1. 导入并重启 OBS for Android；\n2. 在「场景转场」添加 Move，或在源/场景「滤镜」中添加对应 Move 滤镜。",
+    "en": "1. Import and restart OBS for Android;\n2. Add Move under Scene Transitions or add Move filters to any scene/source."
+  },
+  "permissions_note": {
+    "zh": "纯本地变换计算，无额外系统权限需求。",
+    "en": "Local transform calculation only; no extra permissions."
+  },
+  "verification": {
+    "status": "verified_device",
+    "tested_obs_version": "0.4.1",
+    "tested_android": "Android (2400×1080)",
+    "tested_device": "arm64-v8a 真机",
+    "verified_at": "2026-12-26",
+    "notes": {
+      "zh": "OBS for Android 0.4.1 真机通过正/反向场景切换动画及多插件共存验证。",
+      "en": "Verified forward/reverse scene transitions and multi-plugin coexistence on OBS for Android 0.4.1."
+    }
+  },
+  "releases": [
+    {
+      "version": "3.2.2",
+      "released_at": "2026-12-26",
+      "changelog": {
+        "zh": "初始 arm64-v8a 移植版（上游 dcb4333，Pure-C / ABI v1）。",
+        "en": "Initial arm64-v8a port (upstream dcb4333, Pure-C / ABI v1)."
+      },
+      "download_urls": [
+        "https://github.com/Keee7/obs-move-transition-android/releases/download/v3.2.2/move-transition-3.2.2-arm64.obsplugin"
+      ]
+    }
+  ]
+}

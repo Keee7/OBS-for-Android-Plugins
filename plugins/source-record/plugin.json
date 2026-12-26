@@ -1,0 +1,78 @@
+{
+  "module": "source-record",
+  "id": "80b76898-04cd-4076-8c6e-6a3eb80a5305",
+  "featured": true,
+  "name": {
+    "zh": "单源独立录制（Source Record）",
+    "en": "Source Record"
+  },
+  "aliases": [
+    "obs-source-record",
+    "Source Record",
+    "单源录制"
+  ],
+  "summary": {
+    "zh": "以滤镜方式独立录制指定场景或视频源，与主输出互不干扰。",
+    "en": "Independently record a specific source or scene via a filter, separate from main output."
+  },
+  "description": {
+    "zh": "移植自 exeldro/obs-source-record (v0.5.0)。挂载到任意源或场景后，可脱离主画布单独录制纯净画面，支持 MediaCodec 硬件编码（H.264 / HEVC）与软件编码。",
+    "en": "Android port of exeldro/obs-source-record (v0.5.0). Attach to any source or scene to record a clean feed independently using MediaCodec hardware or software encoders."
+  },
+  "category": "filter",
+  "tags": [
+    "record",
+    "filter",
+    "output",
+    "pure-c"
+  ],
+  "provenance": "source_port",
+  "license": "GPL-2.0-or-later",
+  "author": {
+    "upstream": "Exeldro",
+    "porter": "Keee7",
+    "porter_url": "https://github.com/Keee7"
+  },
+  "urls": {
+    "upstream": "https://github.com/exeldro/obs-source-record",
+    "port": "https://github.com/Keee7/obs-source-record-android",
+    "issues": "https://github.com/Keee7/obs-source-record-android/issues"
+  },
+  "media": [],
+  "desktop_differences": {
+    "zh": "- Pure-C (Tier 1) 插件；\n- 输出目录需选择 Android 可写路径；\n- 与主输出并发硬编受设备 MediaCodec 实例数限制。",
+    "en": "- Pure-C (Tier 1) plugin;\n- Output directory must be an Android-writable path;\n- Concurrent hardware encoding alongside main output depends on SoC MediaCodec limits."
+  },
+  "usage_guide": {
+    "zh": "1. 导入并重启 OBS for Android；\n2. 在源或场景「滤镜」中添加 Source Record；\n3. 设置录制模式、输出路径与编码器。",
+    "en": "1. Import and restart OBS for Android;\n2. Add Source Record under source/scene Filters;\n3. Configure Record Mode, output path, and encoder."
+  },
+  "permissions_note": {
+    "zh": "向用户指定的本地存储路径写入录制文件。",
+    "en": "Writes recorded files to the user-selected local directory."
+  },
+  "verification": {
+    "status": "verified_device",
+    "tested_obs_version": "0.4.1",
+    "tested_android": "Android (2400×1080)",
+    "tested_device": "arm64-v8a 真机 (c2.qti.hevc.encoder)",
+    "verified_at": "2026-12-26",
+    "notes": {
+      "zh": "OBS for Android 0.4.1 真机通过 1080p60 HEVC 独立录制与切场景持续录制验证（0 丢帧）；独立推流与回放缓存未测。",
+      "en": "Verified 1080p60 HEVC standalone and off-scene recording on OBS for Android 0.4.1 (0 dropped frames); standalone streaming and replay buffer untested."
+    }
+  },
+  "releases": [
+    {
+      "version": "0.5.0",
+      "released_at": "2026-12-26",
+      "changelog": {
+        "zh": "初始 arm64-v8a 移植版（上游 e92c294，Pure-C / ABI v1）。",
+        "en": "Initial arm64-v8a port (upstream e92c294, Pure-C / ABI v1)."
+      },
+      "download_urls": [
+        "https://github.com/Keee7/obs-source-record-android/releases/download/v0.5.0/source-record-0.5.0-arm64.obsplugin"
+      ]
+    }
+  ]
+}
