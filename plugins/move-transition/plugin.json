@@ -54,13 +54,13 @@
   },
   "verification": {
     "status": "verified_device",
-    "tested_obs_version": "0.4.1",
+    "tested_obs_version": "0.5.0",
     "tested_android": "Android (2400×1080)",
     "tested_device": "arm64-v8a 真机",
     "verified_at": "2026-12-26",
     "notes": {
-      "zh": "OBS for Android 0.4.1 真机通过正/反向场景切换动画及多插件共存验证。",
-      "en": "Verified forward/reverse scene transitions and multi-plugin coexistence on OBS for Android 0.4.1."
+      "zh": "OBS for Android 0.5.0 真机通过正/反向场景切换动画及多插件共存验证。",
+      "en": "Verified forward/reverse scene transitions and multi-plugin coexistence on OBS for Android 0.5.0."
     }
   },
   "releases": [

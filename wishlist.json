@@ -42,8 +42,8 @@
       "maintainer": "Keee7",
       "votes": 42,
       "reason": {
-        "zh": "v3.2.2 Pure-C 已移植，OBS for Android 0.4.1 真机转场动画验证通过。",
-        "en": "Ported v3.2.2 (Pure-C); transitions verified on OBS for Android 0.4.1."
+        "zh": "v3.2.2 Pure-C 已移植，OBS for Android 0.5.0 真机转场动画验证通过。",
+        "en": "Ported v3.2.2 (Pure-C); transitions verified on OBS for Android 0.5.0."
       }
     },
     {
@@ -64,8 +64,8 @@
       "maintainer": "Keee7",
       "votes": 38,
       "reason": {
-        "zh": "v0.5.0 Pure-C 已移植，OBS for Android 0.4.1 真机 1080p60 HEVC 独立录制验证通过。",
-        "en": "Ported v0.5.0 (Pure-C); 1080p60 HEVC standalone recording verified on OBS for Android 0.4.1."
+        "zh": "v0.5.0 Pure-C 已移植，OBS for Android 0.5.0 真机 1080p60 HEVC 独立录制验证通过。",
+        "en": "Ported v0.5.0 (Pure-C); 1080p60 HEVC standalone recording verified on OBS for Android 0.5.0."
       }
     },
     {

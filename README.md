@@ -6,7 +6,7 @@ Third-party plugin directory and ABI verification registry for [OBS for Android]
 
 ## Listed Plugins
 
-Targeting OBS for Android 0.4.1 / arm64-v8a:
+Targeting OBS for Android 0.5.0 / arm64-v8a:
 
 | Module | Name | Version | Type | Port Repository | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -17,10 +17,9 @@ Targeting OBS for Android 0.4.1 / arm64-v8a:
 
 ## Installation
 
-Download the `.obsplugin` archive from the plugin's GitHub Releases:
-
-1. Open the `.obsplugin` file directly with OBS for Android.
-2. Or import it inside OBS for Android via **Tools → Plugin Manager → Import Plugin**.
+1. **In-app (Recommended)**: Open **Tools → Plugin Manager → Browse** in OBS for Android (`0.5.0+`) to install or update directly with automatic HTTPS + SHA-256 verification.
+2. **Direct open**: Download a `.obsplugin` archive from the plugin's GitHub Releases and open it directly with OBS for Android.
+3. **Manual import**: Import the `.obsplugin` file via **Tools → Plugin Manager → Installed → Import Plugin**.
 
 Restart OBS for Android to apply.
 

@@ -53,13 +53,13 @@
   },
   "verification": {
     "status": "verified_device",
-    "tested_obs_version": "0.4.1",
+    "tested_obs_version": "0.5.0",
     "tested_android": "Android (2400×1080)",
     "tested_device": "arm64-v8a 真机 (c2.qti.hevc.encoder)",
     "verified_at": "2026-12-26",
     "notes": {
-      "zh": "OBS for Android 0.4.1 真机通过 1080p60 HEVC 独立录制与切场景持续录制验证（0 丢帧）；独立推流与回放缓存未测。",
-      "en": "Verified 1080p60 HEVC standalone and off-scene recording on OBS for Android 0.4.1 (0 dropped frames); standalone streaming and replay buffer untested."
+      "zh": "OBS for Android 0.5.0 真机通过 1080p60 HEVC 独立录制与切场景持续录制验证（0 丢帧）；独立推流与回放缓存未测。",
+      "en": "Verified 1080p60 HEVC standalone and off-scene recording on OBS for Android 0.5.0 (0 dropped frames); standalone streaming and replay buffer untested."
     }
   },
   "releases": [

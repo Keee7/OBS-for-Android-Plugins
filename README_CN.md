@@ -6,7 +6,7 @@
 
 ## 已收录插件
 
-当前适配 OBS for Android 0.4.1 / arm64-v8a：
+当前适配 OBS for Android 0.5.0 / arm64-v8a：
 
 | Module | 名称 | 版本 | 类型 | 移植仓库 | 状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -17,10 +17,9 @@
 
 ## 安装方式
 
-从对应插件仓库的 Releases 下载 `.obsplugin` 安装包：
-
-1. 直接点击 `.obsplugin` 文件，选择 OBS for Android 打开导入。
-2. 在 OBS for Android「工具 → 插件管理器 → 导入插件」中选择该文件。
+1. **应用内直接安装（推荐）**：在 OBS for Android（`0.5.0+`）中打开 **工具 → 插件管理器 → 浏览**，直接下载安装或切到 **更新** 页一键升级（强制 HTTPS + SHA-256 校验）。
+2. **直接打开**：从对应插件仓库的 Releases 下载 `.obsplugin` 安装包后，直接点击并选择使用 OBS for Android 打开。
+3. **手动导入**：在 OBS for Android「工具 → 插件管理器 → 已安装 → 导入插件」中选择该文件。
 
 导入后重启 OBS for Android 生效。
 

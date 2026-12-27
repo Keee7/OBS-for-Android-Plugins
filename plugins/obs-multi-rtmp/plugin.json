@@ -53,11 +53,11 @@
   },
   "verification": {
     "status": "static_passed",
-    "tested_obs_version": "0.4.1",
+    "tested_obs_version": "0.5.0",
     "verified_at": "2026-12-26",
     "notes": {
-      "zh": "已通过 OBS for Android 0.4.1 静态 ABI/符号校验及真机加载共存检查；多路并发推流稳定性待进一步实测。",
-      "en": "Passed ABI/symbol validation and device load check on OBS for Android 0.4.1; multi-target streaming stability test pending."
+      "zh": "已通过 OBS for Android 0.5.0 静态 ABI/符号校验及真机加载共存检查；多路并发推流稳定性待进一步实测。",
+      "en": "Passed ABI/symbol validation and device load check on OBS for Android 0.5.0; multi-target streaming stability test pending."
     }
   },
   "releases": [

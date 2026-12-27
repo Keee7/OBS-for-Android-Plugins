@@ -16,11 +16,11 @@
       "package_sha256": "abcd72a78c492725084361be677246ea2acd08abd408c52ef25c60478d352a07",
       "binary_sha256": "00426b3365ff37b4be5c855a72e5d5ce4e1af54c2ad49040506003792dca8c5d",
       "compatible_hosts": [
-        "0.4.1"
+        "0.5.0"
       ],
       "incompatibilities": {},
-      "verified_at": "2026-12-26T12:20:17Z",
-      "last_integrity_check_at": "2026-12-26T12:20:17Z"
+      "verified_at": "2026-12-27T10:51:55Z",
+      "last_integrity_check_at": "2026-12-27T10:51:55Z"
     }
   }
 }
