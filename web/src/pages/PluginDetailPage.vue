@@ -56,8 +56,8 @@ useHead({
 </script>
 
 <template>
-  <main class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
-    <div class="mb-5 font-mono text-sm">
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-5">
+    <div class="mb-4 font-mono text-xs sm:text-sm">
       <RouterLink to="/" class="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
         ← {{ tr('返回目录', 'index') }}
       </RouterLink>
@@ -84,22 +84,22 @@ useHead({
 
         <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <div>
-            <div class="flex flex-wrap items-baseline gap-3">
-              <h1 class="font-mono text-2xl font-bold text-neutral-900 dark:text-white">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <h1 class="font-mono text-xl font-bold text-neutral-900 dark:text-white">
                 {{ plugin.module }}
               </h1>
-              <span v-if="activeRelease" class="font-mono text-sm text-neutral-500">
+              <span v-if="activeRelease" class="font-mono text-xs text-neutral-500 sm:text-sm">
                 v{{ activeRelease.version }}
               </span>
             </div>
-            <p class="mt-1 text-lg font-medium text-neutral-800 dark:text-neutral-200">
+            <p class="mt-0.5 text-base font-medium text-neutral-800 dark:text-neutral-200">
               {{ t(plugin.name) }}
             </p>
-            <p v-if="plugin.aliases.length" class="mt-1 font-mono text-xs text-neutral-500">
+            <p v-if="plugin.aliases.length" class="mt-0.5 font-mono text-xs text-neutral-500">
               alias: {{ plugin.aliases.join(', ') }}
             </p>
 
-            <div class="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-sm">
+            <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-sm">
               <span v-if="matchedRelease" class="text-emerald-700 dark:text-emerald-400">
                 [{{ tr(`兼容 OBS for Android ${selectedHost}`, `compat: OBS for Android ${selectedHost}`) }}]
               </span>
@@ -174,7 +174,7 @@ useHead({
           </div>
         </div>
 
-        <p class="mt-5 font-mono text-sm text-neutral-500 dark:text-neutral-400">
+        <p class="mt-4 font-mono text-xs text-neutral-500 dark:text-neutral-400 sm:text-sm">
           {{
             tr(
               '安装方式：① 直接点击 .obsplugin 文件由 OBS for Android 打开导入；② 在 OBS for Android「工具 → 插件管理器 → 导入插件」中选择该文件。导入后重启 OBS for Android 生效。',
@@ -185,13 +185,13 @@ useHead({
       </section>
 
       <!-- Two-Column Technical Body -->
-      <div class="mt-7 grid grid-cols-1 gap-10 md:grid-cols-3">
-        <div class="space-y-7 md:col-span-2">
+      <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="space-y-6 md:col-span-2">
           <section>
             <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
               {{ tr('说明', 'description') }}
             </h2>
-            <p class="mt-2.5 whitespace-pre-line text-base leading-relaxed text-neutral-800 dark:text-neutral-200">
+            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-[15px]">
               {{ t(plugin.description) }}
             </p>
           </section>
@@ -231,7 +231,7 @@ useHead({
             <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
               {{ tr('与桌面版差异', 'desktop differences') }}
             </h2>
-            <p class="mt-2.5 whitespace-pre-line text-base leading-relaxed text-neutral-800 dark:text-neutral-200">
+            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-[15px]">
               {{ t(plugin.desktop_differences) }}
             </p>
           </section>
@@ -243,7 +243,7 @@ useHead({
             <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
               {{ tr('使用方式', 'usage') }}
             </h2>
-            <p class="mt-2.5 whitespace-pre-line text-base leading-relaxed text-neutral-800 dark:text-neutral-200">
+            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-[15px]">
               {{ t(plugin.usage_guide) }}
             </p>
           </section>
@@ -282,7 +282,7 @@ useHead({
         </div>
 
         <!-- Right Metadata Sidebar -->
-        <aside class="space-y-5 font-mono text-sm">
+        <aside class="space-y-4 font-mono text-xs sm:text-sm">
           <section class="border border-neutral-200 p-4 dark:border-neutral-800">
             <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
               {{ tr('元信息', 'metadata') }}

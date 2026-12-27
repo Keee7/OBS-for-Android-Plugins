@@ -48,24 +48,24 @@ useHead({
 </script>
 
 <template>
-  <main class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
-    <section class="space-y-4 border-b border-neutral-200 pb-5 dark:border-neutral-800">
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-5">
+    <section class="space-y-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 class="font-mono text-lg font-bold text-neutral-900 dark:text-white">
+        <h1 class="font-mono text-base font-bold text-neutral-900 dark:text-white">
           {{ tr('移植进度追踪', 'porting tracker') }}
         </h1>
         <a
           href="https://github.com/Keee7/OBS-for-Android-Plugins/issues/new?template=port-request.yml"
           target="_blank"
           rel="noopener"
-          class="font-mono text-sm text-blue-700 hover:underline dark:text-blue-400"
+          class="font-mono text-xs text-blue-700 hover:underline dark:text-blue-400 sm:text-sm"
         >
           [+ {{ tr('提交移植需求 / 投票', 'request a port') }}]
         </a>
       </div>
 
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-sm">
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap gap-x-3.5 gap-y-1 font-mono text-xs sm:text-sm">
           <button
             v-for="st in statuses"
             :key="st"
@@ -92,24 +92,24 @@ useHead({
     </section>
 
     <section class="divide-y divide-neutral-200 dark:divide-neutral-800/80">
-      <article v-for="item in items" :key="item.slug" class="py-4.5">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <span class="font-mono text-base font-semibold text-neutral-900 dark:text-neutral-100">
+      <article v-for="item in items" :key="item.slug" class="py-3.5">
+        <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+          <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span class="font-mono text-sm font-semibold text-neutral-900 dark:text-neutral-100">
               {{ item.slug }}
             </span>
-            <span class="text-base text-neutral-700 dark:text-neutral-300">
+            <span class="text-sm text-neutral-700 dark:text-neutral-300">
               {{ t(item.name) }}
             </span>
             <span
-              class="font-mono text-sm"
+              class="font-mono text-xs"
               :class="WISHLIST_STATUS_META[item.status].textClass"
             >
               [{{ t(WISHLIST_STATUS_META[item.status].label) }}]
             </span>
           </div>
 
-          <div class="flex items-center gap-3.5 font-mono text-sm">
+          <div class="flex items-center gap-3 font-mono text-xs">
             <span v-if="item.expected_tier && item.expected_tier !== 'unknown'" class="text-neutral-500">
               {{ item.expected_tier }}
             </span>

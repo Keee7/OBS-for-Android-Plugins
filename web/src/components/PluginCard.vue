@@ -25,19 +25,19 @@ const verMeta = computed(() => VERIFICATION_META[props.plugin.verification.statu
 <template>
   <RouterLink
     :to="`/plugins/${plugin.module}`"
-    class="group block border-b border-neutral-200 py-4.5 transition-colors hover:bg-neutral-50 dark:border-neutral-800/80 dark:hover:bg-neutral-900/50"
+    class="group block border-b border-neutral-200 py-3.5 transition-colors hover:bg-neutral-50 dark:border-neutral-800/80 dark:hover:bg-neutral-900/50"
   >
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
         <span
-          class="font-mono text-base font-semibold text-blue-700 group-hover:underline dark:text-blue-400"
+          class="font-mono text-sm font-semibold text-blue-700 group-hover:underline dark:text-blue-400"
         >
           {{ plugin.module }}
         </span>
-        <span class="text-base font-medium text-neutral-900 dark:text-neutral-100">
+        <span class="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {{ t(plugin.name) }}
         </span>
-        <span v-if="displayRelease" class="font-mono text-sm text-neutral-500 dark:text-neutral-400">
+        <span v-if="displayRelease" class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
           v{{ displayRelease.version }}
         </span>
         <span
@@ -48,7 +48,7 @@ const verMeta = computed(() => VERIFICATION_META[props.plugin.verification.statu
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
+      <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs">
         <span v-if="matchedRelease" class="text-emerald-700 dark:text-emerald-400">
           {{ tr(`兼容 ${selectedHost}`, `compat:${selectedHost}`) }}
         </span>

@@ -80,10 +80,10 @@ useHead({
 </script>
 
 <template>
-  <main class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-5">
     <!-- Filter & Search Bar -->
-    <section class="space-y-4 border-b border-neutral-200 pb-5 dark:border-neutral-800">
-      <div class="flex flex-col gap-2.5 sm:flex-row">
+    <section class="space-y-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
+      <div class="flex flex-col gap-2 sm:flex-row">
         <input
           v-model="query"
           type="search"
@@ -93,13 +93,13 @@ useHead({
               'search module, name, upstream alias, tag...',
             )
           "
-          class="flex-1 border border-neutral-300 bg-white px-3.5 py-2.5 font-mono text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400"
+          class="flex-1 border border-neutral-300 bg-white px-3 py-2 font-mono text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-100 dark:focus:border-neutral-400 sm:text-sm"
         />
 
-        <div class="flex gap-2.5 font-mono text-sm">
+        <div class="flex gap-2 font-mono text-xs sm:text-sm">
           <select
             v-model="selectedVerification"
-            class="border border-neutral-300 bg-white px-3 py-2.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
+            class="border border-neutral-300 bg-white px-2.5 py-2 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
           >
             <option value="all">{{ tr('验证: 全部', 'status: all') }}</option>
             <option v-for="(meta, key) in VERIFICATION_META" :key="key" :value="key">
@@ -109,7 +109,7 @@ useHead({
 
           <select
             v-model="sortBy"
-            class="border border-neutral-300 bg-white px-3 py-2.5 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
+            class="border border-neutral-300 bg-white px-2.5 py-2 text-neutral-800 focus:border-neutral-900 focus:outline-none dark:border-neutral-700 dark:bg-[#0d1117] dark:text-neutral-200"
           >
             <option value="updated">{{ tr('排序: 更新时间', 'sort: updated') }}</option>
             <option value="name">{{ tr('排序: 模块名', 'sort: module') }}</option>
@@ -117,8 +117,8 @@ useHead({
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono">
           <button
             v-for="cat in categories"
             :key="cat"
@@ -148,7 +148,7 @@ useHead({
 
     <!-- Status Line -->
     <div
-      class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 py-2.5 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400 sm:text-sm"
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 py-2 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
     >
       <span>
         {{ filteredPlugins.length }} {{ tr('个结果', 'results') }} · host={{ currentHostInfo.version }}
