@@ -21,6 +21,7 @@ jobs:
         run: |
           python scripts/verify_plugin.py \
             --check-downloads \
+            --force-reverify \
             --summary-md verify-summary.md
       - name: Build registry and test static web build
         run: |

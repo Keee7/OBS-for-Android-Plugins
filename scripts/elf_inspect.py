@@ -10,6 +10,12 @@ from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 MODULE_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$")
+MAX_ARCHIVE_COMPRESSED_BYTES = 64 * 1024 * 1024
+MAX_ARCHIVE_UNCOMPRESSED_BYTES = 128 * 1024 * 1024
+MAX_ARCHIVE_ENTRIES = 1024
+MAX_BINARY_BYTES = 64 * 1024 * 1024
+S_IFMT = 0o170000
+S_IFLNK = 0o120000
 PT_LOAD = 1
 SHT_DYNAMIC = 6
 SHT_DYNSYM = 11
@@ -299,11 +305,21 @@ def check_elf_against_host(
     return True, ""
 
 
-def inspect_obsplugin_archive(pkg_path: Path, expected_module: str, expected_id: str, expected_version: str) -> dict:
-    """Validate .obsplugin archive structure, manifest consistency, and extract parsed ELF metadata."""
+def inspect_obsplugin_archive(
+    pkg_path: Path,
+    expected_module: str | None = None,
+    expected_id: str | None = None,
+    expected_version: str | None = None,
+) -> dict:
+    """Validate .obsplugin archive structure, limits, manifest consistency, and parsed ELF metadata."""
     raw_pkg = pkg_path.read_bytes()
     pkg_sha = hashlib.sha256(raw_pkg).hexdigest()
     file_size = len(raw_pkg)
+    if file_size > MAX_ARCHIVE_COMPRESSED_BYTES:
+        raise ValueError(
+            f"Archive exceeds {MAX_ARCHIVE_COMPRESSED_BYTES // (1024 * 1024)} MB compressed limit "
+            f"({file_size / (1024 * 1024):.1f} MB)"
+        )
 
     try:
         zf = ZipFile(pkg_path, "r")
@@ -311,40 +327,100 @@ def inspect_obsplugin_archive(pkg_path: Path, expected_module: str, expected_id:
         raise ValueError(f"Invalid .obsplugin ZIP archive: {exc}") from exc
 
     with zf:
-        names = zf.namelist()
-        expected_so = f"bin/arm64-v8a/{expected_module}.so"
-        so_entries = []
-        for name in names:
+        infos = zf.infolist()
+        if len(infos) > MAX_ARCHIVE_ENTRIES:
+            raise ValueError(f"Archive exceeds {MAX_ARCHIVE_ENTRIES} entries limit (found {len(infos)})")
+
+        names: set[str] = set()
+        so_entries: list[str] = []
+        total_uncompressed = 0
+        for zi in infos:
+            name = zi.filename
+            names.add(name)
             if name.startswith("/") or ".." in Path(name).parts or "\\" in name:
                 raise ValueError(f"Unsafe path in archive: {name}")
-            if name.endswith("/"):
+            mode = (zi.external_attr >> 16) & S_IFMT
+            if mode == S_IFLNK:
+                raise ValueError(f"Plugin packages must not contain symbolic links: {name}")
+            if zi.is_dir() or name.endswith("/"):
                 continue
+            total_uncompressed += zi.file_size
+            if total_uncompressed > MAX_ARCHIVE_UNCOMPRESSED_BYTES:
+                raise ValueError(
+                    f"Archive exceeds {MAX_ARCHIVE_UNCOMPRESSED_BYTES // (1024 * 1024)} MB uncompressed limit"
+                )
             if name.startswith("data/") and name.endswith(".so"):
                 raise ValueError(f"data/ must not contain shared libraries: {name}")
-            if name.startswith("bin/") and name.endswith(".so"):
+            if name.endswith(".so"):
                 so_entries.append(name)
 
-        if so_entries != [expected_so]:
-            raise ValueError(f"Expected exactly [{expected_so}], found {so_entries}")
+        if len(so_entries) != 1:
+            raise ValueError(
+                f"Expected exactly 1 arm64-v8a .so binary (bin/arm64-v8a/<module>.so), found {so_entries}"
+            )
+        so_entry = so_entries[0]
+        if not so_entry.startswith("bin/arm64-v8a/") or "/" in so_entry[len("bin/arm64-v8a/"):]:
+            raise ValueError(f"Invalid entry binary path (expected bin/arm64-v8a/<module>.so, got {so_entry})")
+
+        module = Path(so_entry).stem
+        if not MODULE_RE.fullmatch(module):
+            raise ValueError(f"Invalid module name '{module}' in archive binary '{so_entry}'")
+        if expected_module is not None and module != expected_module:
+            raise ValueError(f"Expected binary bin/arm64-v8a/{expected_module}.so, found {so_entry}")
         if "data/manifest.json" not in names:
             raise ValueError("Missing data/manifest.json in archive")
 
         manifest = json.loads(zf.read("data/manifest.json").decode("utf-8"))
-        so_bytes = zf.read(expected_so)
+        so_bytes = zf.read(so_entry)
 
-    if manifest.get("id") != expected_id:
+    if not isinstance(manifest, dict):
+        raise ValueError("data/manifest.json must be a JSON object")
+    if len(so_bytes) < 64 or len(so_bytes) > MAX_BINARY_BYTES:
+        raise ValueError(f"Invalid plugin .so file size ({len(so_bytes)} bytes)")
+    if expected_id is not None and manifest.get("id") != expected_id:
         raise ValueError(f"manifest.json id mismatch: archive={manifest.get('id')!r}, plugin.json={expected_id!r}")
-    if str(manifest.get("version", "")) != expected_version:
+    if expected_version is not None and str(manifest.get("version", "")) != expected_version:
         raise ValueError(
             f"manifest.json version mismatch: archive={manifest.get('version')!r}, plugin.json={expected_version!r}"
         )
 
-    elf_meta = parse_elf_metadata(so_bytes, expected_so)
-    android_meta = manifest.get("android") or {}
+    elf_meta = parse_elf_metadata(so_bytes, so_entry)
+    android_meta = manifest.get("android")
+    if not isinstance(android_meta, dict):
+        raise ValueError("data/manifest.json is missing the 'android' metadata object")
+    if android_meta.get("arch") != "arm64-v8a":
+        raise ValueError(f"manifest.json android.arch must be 'arm64-v8a' (got {android_meta.get('arch')!r})")
+    if android_meta.get("tier") != elf_meta["tier"]:
+        raise ValueError(
+            f"manifest.json android.tier ({android_meta.get('tier')!r}) does not match ELF ({elf_meta['tier']!r})"
+        )
+    if android_meta.get("abi_version") != elf_meta["abi_version"]:
+        raise ValueError(
+            f"manifest.json android.abi_version ({android_meta.get('abi_version')!r}) "
+            f"does not match ELF ({elf_meta['abi_version']!r})"
+        )
+    if android_meta.get("ndk_major") != elf_meta["ndk_major"]:
+        raise ValueError(
+            f"manifest.json android.ndk_major ({android_meta.get('ndk_major')!r}) "
+            f"does not match ELF ({elf_meta['ndk_major']!r})"
+        )
+    if android_meta.get("min_sdk") != elf_meta["min_sdk"]:
+        raise ValueError(
+            f"manifest.json android.min_sdk ({android_meta.get('min_sdk')!r}) "
+            f"does not match ELF ({elf_meta['min_sdk']!r})"
+        )
+    if elf_meta["tier"] == "qt-ui" and android_meta.get("qt_version") != elf_meta["qt_version"]:
+        raise ValueError(
+            f"manifest.json android.qt_version ({android_meta.get('qt_version')!r}) "
+            f"does not match ELF ({elf_meta['qt_version']!r})"
+        )
     if android_meta.get("binary_sha256") and android_meta["binary_sha256"] != elf_meta["binary_sha256"]:
         raise ValueError("manifest.json android.binary_sha256 does not match ELF binary")
 
     return {
+        "module": module,
+        "id": str(manifest.get("id", "")),
+        "version": str(manifest.get("version", "")),
         "file_size": file_size,
         "package_sha256": pkg_sha,
         "manifest": manifest,

@@ -250,10 +250,96 @@ def verify_release_binary(
     }
 
 
+def verify_standalone_package(
+    pkg_path: Path,
+    loaded_hosts: list[dict],
+    builtin_modules: set[str],
+    expected_module: str | None = None,
+    target_host: str | None = None,
+) -> int:
+    if not pkg_path.is_file():
+        print(f"FAIL: Package file not found: {pkg_path}", file=sys.stderr)
+        return 1
+
+    hosts_to_check = loaded_hosts
+    if target_host:
+        hosts_to_check = [h for h in loaded_hosts if h["meta"]["version"] == target_host]
+        if not hosts_to_check:
+            known = ", ".join(h["meta"]["version"] for h in loaded_hosts)
+            print(f"FAIL: Unknown host version '{target_host}' (available: {known})", file=sys.stderr)
+            return 1
+
+    try:
+        info = inspect_obsplugin_archive(pkg_path, expected_module=expected_module)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"FAIL: {pkg_path}: {exc}", file=sys.stderr)
+        return 1
+
+    module = info["module"]
+    if module in builtin_modules:
+        print(
+            f"FAIL: {pkg_path}: module '{module}' conflicts with OBS for Android built-in module",
+            file=sys.stderr,
+        )
+        return 1
+
+    elf = info["elf"]
+    compat_hosts: list[str] = []
+    incompat: dict[str, str] = {}
+    for host in hosts_to_check:
+        hver = host["meta"]["version"]
+        ok, reason = check_elf_against_host(
+            elf,
+            host["contract"],
+            host["symbols"],
+            host_qt_override=host["meta"].get("qt_version", ""),
+        )
+        if ok:
+            compat_hosts.append(hver)
+        else:
+            incompat[hver] = reason
+
+    print(f"Package:        {pkg_path}")
+    print(f"Module:         {module} (id={info['id'] or '<missing>'}, version={info['version'] or '<missing>'})")
+    print(
+        f"ELF / ABI:      arm64-v8a / {elf['tier']} / abi=v{elf['abi_version']} / "
+        f"NDK r{elf['ndk_major']} / minSdk={elf['min_sdk']} / p_align={elf['min_align']}"
+        + (f" / Qt {elf['qt_version']}" if elf["qt_version"] else "")
+    )
+    print(f"DT_NEEDED:      {', '.join(elf['dt_needed'])}")
+    print(f"Package SHA256: {info['package_sha256']} ({info['file_size']} bytes)")
+    print(f"Binary  SHA256: {elf['binary_sha256']}")
+    print(f"Compatible:     {', '.join(compat_hosts) or 'none'}")
+    for hver, reason in incompat.items():
+        print(f"Incompatible[{hver}]: {reason}", file=sys.stderr)
+
+    if not compat_hosts or (target_host and target_host not in compat_hosts):
+        print(f"FAIL: {pkg_path} is incompatible with target host baseline(s).", file=sys.stderr)
+        return 1
+
+    print(f"PASS: Verified standalone package {pkg_path} against {len(hosts_to_check)} host baseline(s).")
+    return 0
+
+
+def compare_lock_entry(existing: dict, verified: dict) -> list[str]:
+    mismatches: list[str] = []
+    for key in ("tier", "abi_version", "ndk_major", "min_sdk", "qt_version", "package_sha256", "binary_sha256", "compatible_hosts"):
+        if existing.get(key) != verified.get(key):
+            mismatches.append(f"{key}: lock={existing.get(key)!r}, verified={verified.get(key)!r}")
+    return mismatches
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--package",
+        type=Path,
+        help="Verify a single standalone local .obsplugin archive directly against host baselines (never uses lock.json cache)",
+    )
+    parser.add_argument("--module", help="Optional expected module name when using --package")
+    parser.add_argument("--host", help="Optional specific host version from hosts/hosts.json when using --package")
     parser.add_argument("--check-downloads", action="store_true", help="Download and statically verify new/unverified .obsplugin binaries")
-    parser.add_argument("--local-dir", type=Path, help="Optional directory containing local .obsplugin files matched by URL basename")
+    parser.add_argument("--local-dir", type=Path, help="Optional directory containing local .obsplugin files matched by URL basename (always verified unconditionally)")
     parser.add_argument("--force-reverify", action="store_true", help="Re-download and re-verify even releases already present in lock.json")
     parser.add_argument("--update-lock", action="store_true", help="Write verified metadata into plugins/<module>/lock.json")
     parser.add_argument("--summary-md", type=Path, help="Optional path to write a Markdown verification summary")
@@ -261,8 +347,19 @@ def main() -> int:
 
     hosts_cfg, loaded_hosts = load_hosts()
     builtin_modules = set(hosts_cfg.get("builtin_modules", []))
+
+    if args.package is not None:
+        return verify_standalone_package(
+            args.package,
+            loaded_hosts,
+            builtin_modules,
+            expected_module=args.module,
+            target_host=args.host,
+        )
+
     errors: list[str] = []
     summary_rows: list[str] = []
+    local_matches = 0
 
     validate_wishlist(errors)
 
@@ -304,7 +401,16 @@ def main() -> int:
                     )
                 continue
 
-            needs_download = (args.check_downloads or args.local_dir is not None) and (args.force_reverify or existing is None)
+            urls = rel.get("download_urls") or []
+            filename = urls[0].rsplit("/", 1)[-1] if urls else ""
+            local_candidate = (args.local_dir / filename) if (args.local_dir and filename) else None
+            has_local_override = bool(local_candidate and local_candidate.is_file())
+            if has_local_override:
+                local_matches += 1
+
+            needs_download = has_local_override or (
+                args.check_downloads and (args.force_reverify or existing is None)
+            )
             if needs_download:
                 try:
                     entry = verify_release_binary(plugin, rel, loaded_hosts, local_dir=args.local_dir)
@@ -312,20 +418,32 @@ def main() -> int:
                         errors.append(
                             f"{plugin_dir.name}@{ver}: incompatible with all configured hosts ({entry['incompatibilities']})"
                         )
+                    if existing is not None and not args.update_lock and not has_local_override:
+                        lock_diffs = compare_lock_entry(existing, entry)
+                        if lock_diffs:
+                            errors.append(
+                                f"{plugin_dir.name}@{ver}: lock.json out of sync with verified binary "
+                                f"({'; '.join(lock_diffs)}; run verify_plugin.py --check-downloads --force-reverify --update-lock)"
+                            )
                     lock_releases[ver] = entry
                     lock_changed = True
+                    source_tag = " (local)" if has_local_override else ""
                     summary_rows.append(
                         f"| `{plugin['module']}` | `{ver}` | `{entry['tier']}` | "
                         f"`{', '.join(entry['compatible_hosts']) or 'none'}` | "
-                        f"`{entry['package_sha256'][:12]}...` ({entry['file_size'] // 1024} KB) |"
+                        f"`{entry['package_sha256'][:12]}...` ({entry['file_size'] // 1024} KB){source_tag} |"
                     )
-                except (OSError, ValueError, urllib.error.URLError) as exc:
+                except (OSError, ValueError, json.JSONDecodeError, urllib.error.URLError) as exc:
                     errors.append(f"{plugin_dir.name}@{ver}: binary verification failed: {exc}")
             elif existing is None:
                 errors.append(
                     f"{plugin_dir.name}@{ver}: missing lock.json entry (run verify_plugin.py --check-downloads --update-lock)"
                 )
             else:
+                if rel.get("expected_sha256") and existing.get("package_sha256") != rel["expected_sha256"]:
+                    errors.append(
+                        f"{plugin_dir.name}@{ver}: expected_sha256 does not match lock.json package_sha256"
+                    )
                 summary_rows.append(
                     f"| `{plugin['module']}` | `{ver}` | `{existing.get('tier', '?')}` | "
                     f"`{', '.join(existing.get('compatible_hosts', [])) or 'none'}` | "
@@ -334,6 +452,12 @@ def main() -> int:
 
         if lock_changed and args.update_lock:
             lock_path.write_text(json.dumps(lock_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if args.local_dir is not None and local_matches == 0:
+        errors.append(
+            f"--local-dir '{args.local_dir}' did not match any release filename in plugins/*/plugin.json "
+            "(use --package <file.obsplugin> to verify a standalone local archive)"
+        )
 
     if args.summary_md:
         lines = [

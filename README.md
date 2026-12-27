@@ -26,6 +26,7 @@ Restart OBS for Android to apply.
 ## Repository Layout
 
 ```text
+docs/           AI agent plugin development guides (EN / ZH)
 hosts/          Host ABI, Qt, NDK, and exported symbol baselines per OBS for Android release
 plugins/        Plugin metadata and verified lock files
 schemas/        JSON Schemas
@@ -44,6 +45,7 @@ npm run build
 
 ## Contributing & Deployment
 
-- Submit a plugin: see [CONTRIBUTING.md](CONTRIBUTING.md)
+- Build or port a plugin with AI: see [Agent Plugin Development Guide](docs/AGENT_PLUGIN_DEVELOPMENT.md) ([简体中文](docs/AGENT_PLUGIN_DEVELOPMENT_CN.md))
+- Submit a plugin: see [CONTRIBUTING.md](CONTRIBUTING.md) ([简体中文](CONTRIBUTING_CN.md))
 - GitHub Pages: deployed automatically from `main` via [deploy.yml](.github/workflows/deploy.yml)
 - Cloudflare Pages: build command `python3 scripts/build_registry.py && cd web && npm ci && VITE_BASE=/ npm run build`, output directory `web/dist`

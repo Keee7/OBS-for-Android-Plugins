@@ -26,6 +26,7 @@
 ## 目录结构
 
 ```text
+docs/           面向 AI Agent 的插件开发指南（中 / 英）
 hosts/          OBS for Android 各版本 ABI、Qt、NDK 与符号表基线
 plugins/        插件目录信息与校验锁定文件
 schemas/        JSON Schema
@@ -44,6 +45,7 @@ npm run build
 
 ## 贡献与部署
 
-- 提交插件：见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 使用 AI 开发 / 移植插件：见 [面向 AI Agent 的插件开发指南](docs/AGENT_PLUGIN_DEVELOPMENT_CN.md)（[English](docs/AGENT_PLUGIN_DEVELOPMENT.md)）
+- 提交插件：见 [CONTRIBUTING_CN.md](CONTRIBUTING_CN.md)（[English](CONTRIBUTING.md)）
 - GitHub Pages：推送 `main` 后由 [deploy.yml](.github/workflows/deploy.yml) 自动部署
 - Cloudflare Pages：构建命令 `python3 scripts/build_registry.py && cd web && npm ci && VITE_BASE=/ npm run build`，输出目录 `web/dist`
