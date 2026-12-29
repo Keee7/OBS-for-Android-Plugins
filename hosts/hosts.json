@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "default_host": "0.5.0",
+  "default_host": "0.5.1",
   "builtin_modules": [
     "android-audio",
     "android-browser",
@@ -27,10 +27,29 @@
   ],
   "hosts": [
     {
+      "version": "0.5.1",
+      "label": {
+        "zh": "OBS for Android 0.5.1（当前最新）",
+        "en": "OBS for Android 0.5.1 (Latest)"
+      },
+      "obs_upstream": "33.0",
+      "release_date": "2026-12-29",
+      "release_url": "https://github.com/Keee7/OBS-for-Android/releases/tag/v0.5.1",
+      "arch": "arm64-v8a",
+      "abi_version": 1,
+      "ndk_major": 30,
+      "min_sdk": 29,
+      "qt_version": "6.12.1",
+      "qt_series": "6.12",
+      "abi_contract": "0.5.1/android-plugin-abi.json",
+      "host_symbols": "0.5.1/obs-plugin-host-symbols.txt",
+      "supported": true
+    },
+    {
       "version": "0.5.0",
       "label": {
-        "zh": "OBS for Android 0.5.0（当前最新）",
-        "en": "OBS for Android 0.5.0 (Latest)"
+        "zh": "OBS for Android 0.5.0",
+        "en": "OBS for Android 0.5.0"
       },
       "obs_upstream": "33.0",
       "release_date": "2026-12-27",

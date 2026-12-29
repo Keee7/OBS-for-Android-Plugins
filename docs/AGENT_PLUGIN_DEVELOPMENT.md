@@ -35,7 +35,7 @@ Before writing a single line of code, verify every constraint below:
    - Android API level: **`ANDROID_PLATFORM=android-29`** (`min_sdk <= 29`)
    - C++ STL: **`ANDROID_STL=c++_shared`** (must match host `libc++_shared.so`; static STL is rejected)
    - Plugin ABI version: **`1`** (`SDK 2.0.0`)
-   - Always check the latest host baseline in [`hosts/hosts.json`](../hosts/hosts.json) and [`hosts/<version>/android-plugin-abi.json`](../hosts/0.5.0/android-plugin-abi.json) for authoritative numbers.
+   - Always check the latest host baseline in [`hosts/hosts.json`](../hosts/hosts.json) and [`hosts/<version>/android-plugin-abi.json`](../hosts/0.5.1/android-plugin-abi.json) for authoritative numbers.
 3. **Exactly ONE `.so` per `.obsplugin` archive:**
    - Archive binary path MUST be `bin/arm64-v8a/<module>.so`.
    - **Never** ship extra `.so` files in `bin/` or `data/`. Statically link all third-party libraries (`.a` or header-only) and hide their symbols (`-Wl,--exclude-libs,ALL`).
@@ -94,7 +94,7 @@ Classify the plugin before touching build scripts:
 2. **Android NDK**:
    - Install Android NDK **r30** (`$ANDROID_NDK_ROOT`). The CMake toolchain file is `$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake`.
 3. **Qt 6.12 Android Kit (Tier 2 Qt UI plugins only)**:
-   - Install Qt matching the host's `qt_series` (currently `6.12.x` for OBS for Android 0.5.0) with both:
+   - Install Qt matching the host's `qt_series` (currently `6.12.x` for OBS for Android 0.5.1) with both:
      - Android `arm64-v8a` target (`$QT_ANDROID_PREFIX`, e.g., `.../6.12.1/android_arm64_v8a`)
      - Host desktop tools (`$QT_HOST_PATH`, e.g., `.../6.12.1/gcc_64` or `msvc2022_64`) for `moc`, `uic`, and `rcc`.
 4. **Build tools**: CMake >= 3.24, Ninja, Python >= 3.10.
@@ -399,7 +399,7 @@ Any other `DT_NEEDED` (e.g., `libcurl.so`, `libssl.so`, `libavcodec.so`, `libQt6
 
 ### 5.3 `obs-frontend-api` Allowlist
 
-- **Pure-C (`Tier 1`)**: Standard non-Qt functions (`obs_frontend_add_event_callback`, `obs_frontend_add_save_callback`, `obs_frontend_add_tools_menu_item`, `obs_frontend_get_current_scene`, `obs_frontend_get_scenes`, `obs_frontend_streaming_*`, `obs_frontend_recording_*`, `obs_frontend_get_profile_config`, etc.). See the full list in [`hosts/0.5.0/android-plugin-abi.json`](../hosts/0.5.0/android-plugin-abi.json).
+- **Pure-C (`Tier 1`)**: Standard non-Qt functions (`obs_frontend_add_event_callback`, `obs_frontend_add_save_callback`, `obs_frontend_add_tools_menu_item`, `obs_frontend_get_current_scene`, `obs_frontend_get_scenes`, `obs_frontend_streaming_*`, `obs_frontend_recording_*`, `obs_frontend_get_profile_config`, etc.). See the full list in [`hosts/0.5.1/android-plugin-abi.json`](../hosts/0.5.1/android-plugin-abi.json).
 - **Qt UI (`Tier 2`) additions**:
   - `obs_frontend_add_dock_by_id` *(REQUIRED for docks — do NOT call deprecated `obs_frontend_add_dock`)*
   - `obs_frontend_remove_dock`
@@ -418,7 +418,7 @@ Any other `DT_NEEDED` (e.g., `libcurl.so`, `libssl.so`, `libavcodec.so`, `libQt6
 
 ### 5.5 Checking Host Symbol Availability Before Debugging Blindly
 
-If you are unsure whether a `libobs`, `obs-frontend-api`, or `Qt6` symbol is exported by the host APK, grep [`hosts/0.5.0/obs-plugin-host-symbols.txt`](../hosts/0.5.0/obs-plugin-host-symbols.txt) (or `$OBS_SDK_DIR/abi/obs-plugin-host-symbols.txt`).
+If you are unsure whether a `libobs`, `obs-frontend-api`, or `Qt6` symbol is exported by the host APK, grep [`hosts/0.5.1/obs-plugin-host-symbols.txt`](../hosts/0.5.1/obs-plugin-host-symbols.txt) (or `$OBS_SDK_DIR/abi/obs-plugin-host-symbols.txt`).
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 已收录插件
 
-当前适配 OBS for Android 0.5.0 / arm64-v8a：
+当前适配 OBS for Android 0.5.1 / arm64-v8a：
 
 | Module | 名称 | 版本 | 类型 | 移植仓库 | 状态 |
 | --- | --- | --- | --- | --- | --- |

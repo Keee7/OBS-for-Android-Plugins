@@ -6,7 +6,7 @@ Third-party plugin directory and ABI verification registry for [OBS for Android]
 
 ## Listed Plugins
 
-Targeting OBS for Android 0.5.0 / arm64-v8a:
+Targeting OBS for Android 0.5.1 / arm64-v8a:
 
 | Module | Name | Version | Type | Port Repository | Status |
 | --- | --- | --- | --- | --- | --- |

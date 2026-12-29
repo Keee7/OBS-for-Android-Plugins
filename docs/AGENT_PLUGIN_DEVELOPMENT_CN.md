@@ -35,7 +35,7 @@
    - Android API 级别：**`ANDROID_PLATFORM=android-29`**（`min_sdk <= 29`）
    - C++ STL：**`ANDROID_STL=c++_shared`**（必须与宿主 `libc++_shared.so` 一致，禁止静态 STL）
    - Plugin ABI 版本：**`1`**（`SDK 2.0.0`）
-   - 最新宿主基线请始终以 [`hosts/hosts.json`](../hosts/hosts.json) 和 [`hosts/<version>/android-plugin-abi.json`](../hosts/0.5.0/android-plugin-abi.json) 为准。
+   - 最新宿主基线请始终以 [`hosts/hosts.json`](../hosts/hosts.json) 和 [`hosts/<version>/android-plugin-abi.json`](../hosts/0.5.1/android-plugin-abi.json) 为准。
 3. **每个 `.obsplugin` 包内只能包含唯一一个 `.so`：**
    - 二进制路径必须为 `bin/arm64-v8a/<module>.so`。
    - **严禁**在 `bin/` 或 `data/` 中夹带任何额外的第三方 `.so`。所有第三方依赖库必须**静态链接**（`.a` 或 header-only）并隐藏符号（`-Wl,--exclude-libs,ALL`）。
@@ -94,7 +94,7 @@
 2. **Android NDK**：
    - 安装 Android NDK **r30**（`$ANDROID_NDK_ROOT`），CMake 工具链路径为 `$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake`。
 3. **Qt 6.12 Android 套件（仅 Tier 2 Qt UI 插件需要）**：
-   - 安装与宿主 `qt_series` 一致的 Qt（OBS for Android 0.5.0 为 `6.12.x`），需同时具备：
+   - 安装与宿主 `qt_series` 一致的 Qt（OBS for Android 0.5.1 为 `6.12.x`），需同时具备：
      - Android `arm64-v8a` 目标库（`$QT_ANDROID_PREFIX`，如 `.../6.12.1/android_arm64_v8a`）
      - 宿主机桌面工具（`$QT_HOST_PATH`，如 `.../6.12.1/gcc_64` 或 `msvc2022_64`，供 `moc`/`uic`/`rcc` 使用）
 4. **基础工具**：CMake >= 3.24、Ninja、Python >= 3.10。
@@ -398,7 +398,7 @@ cmake --build build-arm64
 
 ### 5.3 `obs-frontend-api` 白名单
 
-- **Pure-C（Tier 1）**：标准非 Qt 接口（`obs_frontend_add_event_callback`、`obs_frontend_add_save_callback`、`obs_frontend_add_tools_menu_item`、`obs_frontend_get_current_scene`、`obs_frontend_get_scenes`、`obs_frontend_streaming_*`、`obs_frontend_recording_*`、`obs_frontend_get_profile_config` 等），完整清单见 [`hosts/0.5.0/android-plugin-abi.json`](../hosts/0.5.0/android-plugin-abi.json)。
+- **Pure-C（Tier 1）**：标准非 Qt 接口（`obs_frontend_add_event_callback`、`obs_frontend_add_save_callback`、`obs_frontend_add_tools_menu_item`、`obs_frontend_get_current_scene`、`obs_frontend_get_scenes`、`obs_frontend_streaming_*`、`obs_frontend_recording_*`、`obs_frontend_get_profile_config` 等），完整清单见 [`hosts/0.5.1/android-plugin-abi.json`](../hosts/0.5.1/android-plugin-abi.json)。
 - **Qt UI（Tier 2）额外允许接口**：
   - `obs_frontend_add_dock_by_id` *（注册停靠面板必须使用此接口，严禁调用已废弃的 `obs_frontend_add_dock`）*
   - `obs_frontend_remove_dock`
@@ -417,7 +417,7 @@ cmake --build build-arm64
 
 ### 5.5 查询宿主符号是否可用
 
-如果不确定某个 `libobs`、`obs-frontend-api` 或 `Qt6` 符号是否存在于宿主 APK 中，直接检索 [`hosts/0.5.0/obs-plugin-host-symbols.txt`](../hosts/0.5.0/obs-plugin-host-symbols.txt)（或 `$OBS_SDK_DIR/abi/obs-plugin-host-symbols.txt`）。
+如果不确定某个 `libobs`、`obs-frontend-api` 或 `Qt6` 符号是否存在于宿主 APK 中，直接检索 [`hosts/0.5.1/obs-plugin-host-symbols.txt`](../hosts/0.5.1/obs-plugin-host-symbols.txt)（或 `$OBS_SDK_DIR/abi/obs-plugin-host-symbols.txt`）。
 
 ---
 
